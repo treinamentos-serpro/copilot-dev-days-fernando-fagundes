@@ -6,11 +6,6 @@
     <title>Soc Ops — Social Bingo</title>
     <link rel="stylesheet" th:href="@{/css/app.css}"/>
     <link rel="icon" type="image/png" th:href="@{/favicon.png}"/>
-    <style>
-        /* active-state tweaks that need pseudo-class selectors */
-        .tile-active:active { background-color: #f3f4f6 !important; }
-        .accent-active:active { background-color: #3b82f6 !important; }
-    </style>
 </head>
 <body class="h-full">
 
@@ -136,7 +131,7 @@
             /* base styling identical to the original Blazor BingoSquare */
             var base = "relative flex items-center justify-center p-1 text-center " +
                        "border border-gray-300 rounded transition-all duration-150 " +
-                       "select-none min-h-[60px] text-xs leading-tight";
+                       "select-none min-h-[60px] text-xs leading-tight tile-enter";
 
             var state;
             if (tile.selected) {
@@ -149,6 +144,7 @@
 
             var extra = tile.freeCell ? " font-bold text-sm" : "";
             btn.className = base + " " + state + extra;
+            btn.style.animationDelay = (t * 0.04) + "s";
 
             if (tile.freeCell) { btn.disabled = true; }
             btn.setAttribute("aria-pressed", String(tile.selected));
